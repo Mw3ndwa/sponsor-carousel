@@ -1,0 +1,14 @@
+/* Swiper settings for the hero */
+
+.hero .swiper-button-next,
+.hero .swiper-button-prev {
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .hero .swiper-button-next::after,
+  .hero .swiper-button-prev::after {
+    /* minimize their size */
+    font-size: 1.5rem;
+  }
+}

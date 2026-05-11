@@ -1,0 +1,9 @@
+export { default as HeroWrapper } from "./hero-wrapper";
+export { default as TopCTA } from "./top-cta";
+export { default as WhatWeHaveDone } from "./what-we-have-done";
+export { default as Programs } from "./programs";
+export { default as Events } from "./events";
+export { default as LatestNews } from "./latest-news";
+export { default as HomeTeam } from "./team";
+export { default as MissionAndVision } from "./vision-and-mission";
+export { default as OurValues } from "./our-values";
