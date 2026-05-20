@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/drawer";
 import { RxHamburgerMenu } from "react-icons/rx";
 
-import { navItems } from "@/utils/constants";
+import { navItems, NavItem } from "@/utils/constants";
 import { Box, IconButton, Stack, StackSeparator, Text } from "@chakra-ui/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -20,10 +20,16 @@ import { Button } from "../ui/button";
 const MobileNav = () => {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [expandedItem, setExpandedItem] = useState<string | null>(null);
 
   const navigate = (link: string) => {
-    router.push(link);
-  };
+  router.push(link);
+  setOpen(false);
+};
+
+const toggleExpand = (label: string) => {
+  setExpandedItem((prev) => (prev === label ? null : label));
+};
   return (
     <Box>
       <DrawerRoot open={open} onOpenChange={(e) => setOpen(e.open)}>
@@ -51,23 +57,68 @@ const MobileNav = () => {
               color="brand.white"
               separator={<StackSeparator bg="primary" h="1px" />}
             >
-              {navItems.map((nav) => (
-                <Text
-                  key={nav.label}
-                  onClick={() => navigate(nav.href)}
-                  color="brand.white"
-                  fontWeight="600"
-                  fontSize="xl"
-                  _hover={{
-                    color: "brand.dark",
-                    cursor: "pointer",
-                  }}
-                >
-                  {nav.label}
-                </Text>
-              ))}
+            {navItems.map((item: NavItem) =>
+  item.children ? (
+    <Box key={item.label} w="full">
+      <Box
+        display="flex"
+        alignItems="center"
+        gap={2}
+        cursor="pointer"
+        onClick={() => toggleExpand(item.label)}
+      >
+        <Text
+          color="brand.white"
+          fontWeight="600"
+          fontSize="xl"
+          _hover={{ color: "brand.dark" }}
+        >
+          {item.label}
+        </Text>
+        <Text fontSize="xs" color="brand.white">
+          {expandedItem === item.label ? "▴" : "▾"}
+        </Text>
+      </Box>
+      {expandedItem === item.label && (
+        <Stack
+          direction="column"
+          align="flex-start"
+          pl={4}
+          mt={1}
+          gap={0}
+        >
+          {item.children.map((child) => (
+            <Text
+              key={child.label}
+              onClick={() => navigate(child.href)}
+              color="brand.white"
+              fontWeight="500"
+              fontSize="lg"
+              lineHeight="40px"
+              _hover={{ color: "brand.dark", cursor: "pointer" }}
+            >
+              {child.label}
+            </Text>
+          ))}
+        </Stack>
+      )}
+    </Box>
+  ) : (
+    <Text
+      key={item.label}
+      onClick={() => navigate(item.href)}
+      color="brand.white"
+      fontWeight="600"
+      fontSize="xl"
+      _hover={{ color: "brand.dark", cursor: "pointer" }}
+    >
+      {item.label}
+    </Text>
+  )
+)}
+             
               <Link href="/sponsor">
-                <Button hideBelow="md" colorPalette="primary">
+                <Button  colorPalette="primary">
                   Sponsor <GoSponsorTiers />
                 </Button>
               </Link>

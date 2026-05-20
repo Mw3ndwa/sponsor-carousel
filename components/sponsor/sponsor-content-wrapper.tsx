@@ -4,10 +4,7 @@ import { getEvents } from "@/content/queries";
 
 const SponsorContentWrapper = async () => {
   const upcomingEvents = await getEvents("published");
-
-  if (!upcomingEvents) return null;
-
+  if (!upcomingEvents || upcomingEvents.length === 0) return null;
   return <SponsorContent upcomingEvents={upcomingEvents} />;
 };
-
 export default SponsorContentWrapper;

@@ -8,6 +8,7 @@ import {
   Programs,
   WhatWeHaveDone,
 } from "@/components/home";
+import SponsorsCarousel from "@/components/sponsor/sponsors-carousel";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       <Events />
       <HomeTeam />
       <LatestNews />
+      <SponsorsCarousel />
     </>
   );
 }

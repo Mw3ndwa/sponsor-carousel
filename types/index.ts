@@ -140,3 +140,17 @@ export interface PaystackResponse {
     reference: string;
   };
 }
+export type Sponsor = {
+  id: number;
+  sponsorname: string;
+  sponsorlogo: string;
+  sponsorurl?: string;
+};
+export type Newsletter = {
+  id: number;
+  title: string;
+  thumbnail: string;
+  excerpt: string;
+  date_created: string;
+  content?: string;
+};

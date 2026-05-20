@@ -21,11 +21,17 @@ const TopNav = async () => {
       link: `mailto:${data.mail}`,
     },
     {
-      label: data.call,
-      title: "Phone",
-      link: `tel:${data.call}`,
-      icon: FaPhone,
-    },
+  label: data.call,
+  title: "Phone",
+  link: `tel:${data.call}`,
+  icon: FaPhone,
+},
+{
+  label: data.mobile,
+  title: "Mobile",
+  link: `tel:${data.mobile}`,
+  icon: FaPhone,
+},
     {
       label: data.location_label,
       icon: MdLocationPin,

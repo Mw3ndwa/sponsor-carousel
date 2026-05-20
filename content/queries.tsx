@@ -6,10 +6,12 @@ import {
   Gallery,
   Hero,
   MisionAndVision,
+  Newsletter,
   OurStory,
   PrivacyPolicy,
   Program,
   Purpose,
+  Sponsor,
   Stat,
   Team,
   Terms,
@@ -330,7 +332,7 @@ export async function getHeroData(): Promise<Hero[] | null> {
 export async function getOurValues(): Promise<Value[] | null> {
   try {
     const res = await fetch(
-      `${getCMSUrl()}/values?sort=-date_created&filter[status][_eq]=published`,
+      `${getCMSUrl()}/our_values?sort=-date_created&filter[status][_eq]=published`,
       {
         cache: "no-store",
       },
@@ -381,6 +383,42 @@ export async function getEventById(id: number): Promise<Event | null> {
   } catch (error) {
     console.error("Failed to fetch event", error);
 
+    return null;
+  }
+}
+export async function getSponsors(): Promise<Sponsor[] | null> {
+  try {
+    const res = await fetch(
+     `${getCMSUrl()}/sponsors?sort=sort&fields=id,sponsorname,sponsorlogo,sponsorurl&filter[status][_eq]=published`,
+      { cache: "no-store" }
+    );
+
+    if (!res.ok) throw new Error("Failed to fetch sponsors");
+
+    const data: { data: Sponsor[] } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.error("Failed to fetch sponsors", error);
+    return null;
+  }
+  }
+export async function getNewsletters(): Promise<Newsletter[] | null> {
+  try {
+    const res = await fetch(
+      `${getCMSUrl()}/newsletters?sort=-date_created&filter[status][_eq]=published`,
+      {
+        cache: "no-store",
+      },
+    );
+
+    if (!res.ok) throw new Error("Failed to fetch newsletters");
+
+    const data: { data: Newsletter[] } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.error("Failed to fetch newsletters", error);
     return null;
   }
 }

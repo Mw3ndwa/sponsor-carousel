@@ -1,8 +1,9 @@
 import { marginX } from "@/utils/constants";
-import { Box, Heading, SimpleGrid, Stack, Text } from "@chakra-ui/react";
+import { Box, SimpleGrid, Stack, Text } from "@chakra-ui/react";
 import { SectionHeading } from "../common";
 import { getStats } from "@/content/queries";
 import Image from "next/image";
+import StatCounter from "./stat-counter";
 import { getAssetUrl } from "@/utils/functions";
 
 const WhatWeHaveDone = async () => {
@@ -34,9 +35,7 @@ const WhatWeHaveDone = async () => {
                 alt={d.description + "icon"}
               />
             </Box>
-            <Heading as="h3" fontSize="6xl">
-              {d.stat} +
-            </Heading>
+            <StatCounter target={d.stat} />
             <Text>{d.description}</Text>
           </Stack>
         ))}
